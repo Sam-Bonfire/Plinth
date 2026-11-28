@@ -61,8 +61,7 @@ pub async fn search_customers<D>(req: Request, ctx: RouteContext<D>) -> Result<R
     let query = url
         .query_pairs()
         .find(|(k, _)| k == "q")
-        .map(|(_, v)| v.into_owned())
-        .unwrap_or_default();
+        .map_or_default(|(_, v)| v.into_owned());
 
     let db = match ctx.env.d1("CELLAR_DB") {
         Ok(db) => db,
