@@ -182,7 +182,7 @@ pub async fn create_order<D>(
         Err(e) => return crate::router::internal_error(&req, format!("Serialization error: {e}")),
     };
 
-    let table_id_str = order.table_id.map(|t| t.to_string()).unwrap_or_default();
+    let table_id_str = order.table_id.map_or_default(|t| t.to_string());
     let channel_str = serde_json::to_string(&order.channel)
         .unwrap_or_default()
         .replace('"', "");
